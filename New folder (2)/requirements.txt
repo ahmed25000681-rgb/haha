@@ -1,0 +1,21 @@
+# VideoSnatch — Production Dependencies
+# Install with: pip install -r requirements.txt
+
+# ── Web Framework ──────────────────────────────────────────────────────────────
+fastapi==0.115.5          # Async web framework
+uvicorn[standard]==0.32.0 # ASGI server (includes websockets + httptools)
+
+# ── Download Engine ────────────────────────────────────────────────────────────
+yt-dlp==2025.1.15         # Multi-platform video downloader (keep updated!)
+
+# ── Request Validation ─────────────────────────────────────────────────────────
+pydantic==2.10.3          # Data validation (bundled with FastAPI)
+
+# ── System Dependencies (not pip — must be installed separately) ───────────────
+# ffmpeg  →  Required by yt-dlp for merging video+audio and MP3 extraction.
+#            Install via your OS package manager:
+#              Ubuntu/Debian:  sudo apt install ffmpeg
+#              macOS (brew):   brew install ffmpeg
+#              Windows:        choco install ffmpeg  OR  download from ffmpeg.org
+#              Render/Railway: already available in the build environment
+#              Docker:         FROM python:3.12-slim + RUN apt-get install -y ffmpeg
